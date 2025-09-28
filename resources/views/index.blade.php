@@ -9,10 +9,395 @@
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
     <style>
+        :root {
+            --primary-color: #000000;
+            --secondary-color: #333333;
+            --accent-color: #666666;
+            --light-color: #ffffff;
+            --dark-color: #000000;
+            --success-color: #000000;
+            --info-color: #333333;
+            --warning-color: #666666;
+            --danger-color: #999999;
+            --gray-100: #ffffff;
+            --gray-200: #f8f8f8;
+            --gray-300: #eeeeee;
+            --gray-400: #dddddd;
+            --gray-500: #cccccc;
+            --gray-600: #999999;
+            --gray-700: #666666;
+            --gray-800: #333333;
+            --gray-900: #000000;
+        }
+        
         body {
             font-family: 'Sarabun', sans-serif;
             margin: 0;
             padding: 0;
+            background-color: #f5f7fb;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .top-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 12px 0;
+            font-size: 14px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+        
+        .navbar-nav {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin: 0 15px;
+        }
+        
+        .nav-link {
+            color: var(--gray-700);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color);
+            background-color: rgba(67, 97, 238, 0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #6c5ce7 0%, #5f3dc4 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            opacity: 0.95;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            color: var(--secondary-color);
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-light {
+            background-color: white;
+        }
+        
+        .section-gray {
+            background-color: var(--gray-100);
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray-600);
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: none;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .card-text {
+            color: var(--gray-700);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .faculty-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .faculty-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+            margin: 0 auto 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .faculty-card:hover .faculty-img {
+            transform: scale(1.05);
+        }
+        
+        .faculty-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .faculty-position {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .faculty-contact {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-link {
+            margin-bottom: 12px;
+        }
+        
+        .footer-link a {
+            color: var(--gray-400);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link a:hover {
+            color: var(--accent-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section {
+                padding: 50px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
         }
 
         .top-header {
@@ -112,9 +497,9 @@
             background: white;
             border-radius: 15px;
             padding: 30px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
             height: 100%;
-            border: 1px solid #e9ecef;
+            border: 1px solid #000000;
         }
 
         .info-title {
@@ -165,18 +550,17 @@
             margin-top: 20px;
         }
         
-        .card {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            flex: 1 1 calc(33% - 20px);
-            min-width: 250px;
-            transition: transform 0.3s ease;
+        .video-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 2px solid #000000;
         }
         
-        .card:hover {
+        .video-card:hover {
             transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
         }
         
         .card-title {
@@ -208,16 +592,17 @@
             background-color: #f8f9fa;
         }
         
-        .faculty-card {
+        .career-card {
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             display: flex;
             flex-direction: column;
             height: 100%;
+            border: 2px solid #000000;
         }
         
-        .faculty-card:hover {
+        .career-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
         }
         
         .faculty-info {
@@ -233,19 +618,17 @@
             align-items: center;
         }
         
-        .info-card {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            height: 100%;
-            border: 1px solid #e9ecef;
+        .laboratory-card {
             transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 2px solid #000000;
         }
         
-        .info-card:hover {
+        .laboratory-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
         }
         
         @media (max-width: 768px) {
@@ -257,85 +640,92 @@
 </head>
 
 <body>
-    <div class="top-header">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <span>ระบบประชาสัมพันธ์หลักสูตรวิศวกรรมซอฟต์แวร์</span>
-                </div>
-            </div>
-        </div>
-    </div>
+    
+    
+    <!-- Hero Section -->
 
-    <section class="hero-section">
-        <div class="container">
+
+    <section class="hero-section" style="background: linear-gradient(135deg, #000000 0%, #333333 100%); color: white;">
+        <div class="container hero-content">
             <div class="row">
                 <div class="col-lg-8">
-                    <h1 class="hero-title">{{ $program->program_name_th ?? 'ยังไม่ได้ตั้งค่าหลักสูตร' }}</h1>
-                    <h2 class="hero-subtitle">{{ $program->program_name_en ?? '' }}</h2>
-                    <p class="hero-description">
-                        หลักสูตรวิศวกรรมซอฟต์แวร์ สาขาวิชาวิศวกรรมซอฟต์แวร์
-                    </p>
-                    <div style="display:flex;gap:10px;flex-wrap:wrap">
-                        <button class="btn btn-guide">คู่มือหลักสูตร</button>
-                    </div>
-                    @if(isset($updatedAt))
-                        <div style="margin-top:12px;color:rgba(255,255,255,0.9)">อัปเดตล่าสุด: {{ $updatedAt->format('Y-m-d H:i') }}</div>
-                    @endif
+                    <h1 class="hero-title" style="color: white;">หลักสูตรวิศวกรรมซอฟต์แวร์</h1>
+                    <p class="hero-subtitle" style="color: #cccccc;">คณะวิศวกรรมศาสตร์และอุตสาหกรรม มหาวิทยาลัยราชภัฏนครปฐม</p>
+                    <p class="hero-description" style="color: #eeeeee;">เตรียมความพร้อมสู่วงการเทคโนโลยีสารสนเทศด้วยหลักสูตรที่ทันสมัยและทักษะที่ตรงตามความต้องการของตลาดแรงงาน</p>
+                    <a href="#about" class="btn-primary" style="background: white; color: black; border: 2px solid black;">เริ่มต้นเรียนรู้</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="content-section">
+    <!-- Stats Section -->
+    <section class="stats-section">
         <div class="container">
-            <h2 class="section-title">ภาพรวมหลักสูตร</h2>
+            <div class="row text-center">
+                <div class="col-md-3 col-6">
+                    <div class="stat-number">{{ $program->credits_required ?? '132' }}</div>
+                    <div class="stat-label">หน่วยกิต</div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">ปีการศึกษา</div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-number">@if(isset($program) && !is_null($program->tuition_fee)){{ number_format($program->tuition_fee/1000, 0) }}K+@else 50K+ @endif</div>
+                    <div class="stat-label">ค่าเล่าเรียน/ปี</div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-number">{{ $program->curriculum_year ?? '2565' }}</div>
+                    <div class="stat-label">หลักสูตรปี</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section class="section section-light" id="about">
+        <div class="container">
+            <h2 class="section-title">เกี่ยวกับหลักสูตร</h2>
+            <p class="section-subtitle">หลักสูตรวิศวกรรมซอฟต์แวร์ จัดการเรียนการสอนเพื่อผลิตบัณฑิตที่มีคุณภาพทางด้านวิศวกรรมซอฟต์แวร์</p>
 
             <div class="row g-4">
                 <div class="col-lg-6">
-                    <div class="info-card">
-                        <h3 class="info-title">ข้อมูลหลักสูตร</h3>
-
-                        <div class="info-item">
-                            <span class="info-label">ชื่อปริญญา (ไทย):</span>
-                            <span class="info-value">{{ $program->degree_th ?? '-' }}</span>
-                        </div>
-
-                        <div class="info-item">
-                            <span class="info-label">ชื่อปริญญา (อังกฤษ):</span>
-                            <span class="info-value">{{ $program->degree_en ?? '-' }}</span>
-                        </div>
-
-                        <div class="info-item">
-                            <span class="info-label">จำนวนหน่วยกิตที่ต้องเรียน:</span>
-                            <span class="info-value">{{ $program->credits_required ?? '-' }}</span>
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">ข้อมูลหลักสูตร</h3>
+                            <p class="card-text">หลักสูตรวิศวกรรมซอฟต์แวร์ เป็นหลักสูตรที่ออกแบบมาเพื่อตอบโจทย์ความต้องการของตลาดแรงงานในยุคดิจิทัล โดยเน้นการพัฒนาทักษะด้านการเขียนโปรแกรม การวิเคราะห์และออกแบบระบบซอฟต์แวร์ รวมถึงการจัดการโครงการซอฟต์แวร์</p>
+                            <div class="info-item">
+                                <strong>ชื่อปริญญา (ไทย):</strong> {{ $program->degree_th ?? '-' }}
+                            </div>
+                            <div class="info-item">
+                                <strong>ชื่อปริญญา (อังกฤษ):</strong> {{ $program->degree_en ?? '-' }}
+                            </div>
+                            <div class="info-item">
+                                <strong>จำนวนหน่วยกิตที่ต้องเรียน:</strong> {{ $program->credits_required ?? '-' }}
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-lg-6">
-                    <div class="info-card">
-                        <h3 class="info-title">รายละเอียดการศึกษา</h3>
-
-                        <div class="info-item">
-                            <span class="info-label">ภาษาที่ใช้ในการสอน:</span>
-                            <span class="info-value">{{ $program->language_th ?? '-' }}</span>
-                        </div>
-
-                        <div class="info-item">
-                            <span class="info-label">ค่าลงทะเบียนต่อปี:</span>
-                            <span class="info-value">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">รายละเอียดการศึกษา</h3>
+                            <p class="card-text">การเรียนการสอนในหลักสูตรเน้นการใช้ภาษาไทยและภาษาอังกฤษ เพื่อเตรียมความพร้อมให้นักศึกษาสามารถทำงานในสภาพแวดล้อมนานาชาติได้อย่างมั่นใจ</p>
+                            <div class="info-item">
+                                <strong>ภาษาที่ใช้ในการสอน:</strong> {{ $program->language_th ?? '-' }}
+                            </div>
+                            <div class="info-item">
+                                <strong>ค่าลงทะเบียนต่อปี:</strong> 
                                 @if(isset($program) && !is_null($program->tuition_fee))
                                 {{ number_format($program->tuition_fee, 2) }} บาท
                                 @else
                                 -
                                 @endif
-                            </span>
-                        </div>
-
-                        <div class="info-item">
-                            <span class="info-label">หลักสูตรปี:</span>
-                            <span class="info-value">{{ $program->curriculum_year ?? '-' }}</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>หลักสูตรปี:</strong> {{ $program->curriculum_year ?? '-' }}
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -381,6 +771,30 @@
         </div>
     </section>
     
+    <!-- Career Opportunities Section -->
+    <section class="content-section" style="background-color: #ffffff;">
+        <div class="container">
+            <h2 class="section-title">อาชีพหลังสำเร็จการศึกษา</h2>
+            
+            <div class="row g-4">
+            @forelse($careerOpportunities as $opportunity)
+                <div class="col-md-6 col-lg-3">
+                    <div class="info-card text-center">
+                        <h3 class="info-title">{{ $opportunity->title_th }}</h3>
+                        <p class="info-item">{{ $opportunity->description_th }}</p>
+                    </div>
+                </div>
+            @empty
+                <div class="col-12">
+                    <p class="text-center">ยังไม่มีข้อมูลโอกาสในการทำงาน</p>
+                </div>
+            @endforelse
+            </div>
+            
+            
+        </div>
+    </section>
+    
     <!-- Activities Section -->
     <section class="content-section" style="background-color: #ffffff;">
         <div class="container">
@@ -404,30 +818,6 @@
                 </div>
             @endforelse
             </div>
-            
-        </div>
-    </section>
-    
-    <!-- Career Opportunities Section -->
-    <section class="content-section" style="background-color: #ffffff;">
-        <div class="container">
-            <h2 class="section-title">อาชีพหลังสำเร็จการศึกษา</h2>
-            
-            <div class="row g-4">
-            @forelse($careerOpportunities as $opportunity)
-                <div class="col-md-6 col-lg-3">
-                    <div class="info-card text-center">
-                        <h3 class="info-title">{{ $opportunity->title_th }}</h3>
-                        <p class="info-item">{{ $opportunity->description_th }}</p>
-                    </div>
-                </div>
-            @empty
-                <div class="col-12">
-                    <p class="text-center">ยังไม่มีข้อมูลโอกาสในการทำงาน</p>
-                </div>
-            @endforelse
-            </div>
-            
             
         </div>
     </section>
@@ -539,7 +929,7 @@
     </div>
 
     <!-- Footer -->
-    <footer style="background-color: #2c3e50; color: white; padding: 30px 0; margin-top: 40px;">
+    <footer style="background-color: #000000; color: white; padding: 30px 0; margin-top: 40px;">
         <div class="container">
             <div class="row">
                 <div class="col-md-4 mb-4 mb-md-0">
